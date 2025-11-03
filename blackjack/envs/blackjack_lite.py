@@ -27,7 +27,7 @@ class BlackjackLite(gym.Env):
 
     def __init__(self):
         self.action_space = spaces.Discrete(2)
-        self.observation_space = spaces.Discrete()
+        self.observation_space = spaces.Discrete(1)  # Placeholder value
 
     def step(self, action):
         pass
@@ -53,7 +53,7 @@ class BlackjackLite(gym.Env):
                 score += card
             else:
                 score += 10
-        if score >= 21:
+        if score > 21:
             return None
         if ace and score <= 11:
             score += 10
@@ -61,7 +61,11 @@ class BlackjackLite(gym.Env):
 
     @staticmethod
     def isBlackJack(deck):
-        return 1 in deck and len(deck) == 2
+        if len(deck) != 2 or 1 not in deck:
+            return False
+        # Check if the other card is worth 10 points (10, J, Q, K)
+        other_cards = [card for card in deck if card != 1]
+        return len(other_cards) == 1 and other_cards[0] >= 10
 
 
 
